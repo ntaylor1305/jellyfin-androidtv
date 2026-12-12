@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@+id/statusText"
-        android:layout_below="@+id/infoRow"
+        android:layout_below="@+id/mvButtons"
         android:layout_alignParentStart="true"
         android:layout_marginTop="4dp"
         android:layout_marginBottom="0dp" />
@@ -38,6 +38,17 @@
         android:layout_marginTop="5sp"
         android:id="@+id/infoRow"
         android:layout_toStartOf="@+id/clock"/>
+
+    <!-- Music videos fork: Play all / Shuffle, filled in by MusicVideoButtons.kt. While gone, the grid sits below infoRow as upstream. -->
+    <LinearLayout
+        android:id="@+id/mvButtons"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/infoRow"
+        android:layout_alignStart="@+id/title"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:visibility="gone" />
 
     <LinearLayout
         android:id="@+id/toolBar"

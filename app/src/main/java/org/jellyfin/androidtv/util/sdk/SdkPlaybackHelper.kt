@@ -113,7 +113,7 @@ class SdkPlaybackHelper(
 			}
 
 			// Music videos fork: a library plays like a folder, and both include music videos
-			BaseItemKind.FOLDER, BaseItemKind.COLLECTION_FOLDER -> {
+			BaseItemKind.FOLDER, BaseItemKind.COLLECTION_FOLDER, BaseItemKind.USER_VIEW -> {
 				val response by api.itemsApi.getItems(
 					parentId = mainItem.id,
 					isMissing = false,

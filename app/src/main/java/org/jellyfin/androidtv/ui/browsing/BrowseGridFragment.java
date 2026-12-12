@@ -199,6 +199,7 @@ public class BrowseGridFragment extends Fragment implements View.OnKeyListener {
         createGrid();
         loadGrid();
         addTools();
+        MusicVideoButtonsKt.addMusicVideoButtons(this, binding.mvButtons, mFolder);
     }
 
     @Override
