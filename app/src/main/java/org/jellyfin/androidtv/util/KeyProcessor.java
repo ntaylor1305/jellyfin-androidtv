@@ -70,7 +70,9 @@ public class KeyProcessor {
 
                     case BaseItem:
                         BaseItemDto item = rowItem.getBaseItem();
-                        if (!BaseItemExtensionsKt.canPlay(item)) return false;
+                        // Music videos fork: a folder or library is playable whether or not the row carries a child count
+                        boolean isFolderOrLibrary = item.getType() == BaseItemKind.FOLDER || item.getType() == BaseItemKind.COLLECTION_FOLDER;
+                        if (!isFolderOrLibrary && !BaseItemExtensionsKt.canPlay(item)) return false;
                         switch (item.getType()) {
                             case AUDIO:
                                 if (rowItem instanceof AudioQueueBaseRowItem) {
@@ -82,6 +84,7 @@ public class KeyProcessor {
                             case EPISODE:
                             case TV_CHANNEL:
                             case VIDEO:
+                            case MUSIC_VIDEO:
                             case PROGRAM:
                             case TRAILER:
                                 // retrieve full item and play
@@ -95,6 +98,10 @@ public class KeyProcessor {
                             case MUSIC_ALBUM:
                             case MUSIC_ARTIST:
                                 createPlayMenu(rowItem, true, activity);
+                                return true;
+                            case FOLDER:
+                            case COLLECTION_FOLDER:
+                                createPlayMenu(rowItem, false, activity);
                                 return true;
                             case PLAYLIST:
                                 createPlayMenu(rowItem, MediaType.AUDIO.equals(item.getMediaType()), activity);
@@ -143,6 +150,7 @@ public class KeyProcessor {
                             case EPISODE:
                             case TV_CHANNEL:
                             case VIDEO:
+                            case MUSIC_VIDEO:
                             case PROGRAM:
                             case SERIES:
                             case SEASON:
@@ -258,7 +266,8 @@ public class KeyProcessor {
     private void createPlayMenu(BaseRowItem rowItem, boolean isMusic, FragmentActivity activity) {
         PopupMenu menu = new PopupMenu(activity, activity.getCurrentFocus(), Gravity.END);
         int order = 0;
-        if (!isMusic && rowItem.getBaseItem().getType() != BaseItemKind.PLAYLIST) {
+        BaseItemKind type = rowItem.getBaseItem().getType();
+        if (!isMusic && type != BaseItemKind.PLAYLIST && type != BaseItemKind.FOLDER && type != BaseItemKind.COLLECTION_FOLDER) {
             menu.getMenu().add(0, MENU_PLAY_FIRST_UNWATCHED, order++, R.string.lbl_play_first_unwatched);
         }
         menu.getMenu().add(0, MENU_PLAY, order++, R.string.lbl_play_all);

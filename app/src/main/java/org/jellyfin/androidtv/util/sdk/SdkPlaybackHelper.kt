@@ -39,7 +39,7 @@ class SdkPlaybackHelper(
 	private val playbackControllerContainer: PlaybackControllerContainer,
 ) : PlaybackHelper {
 	companion object {
-		const val ITEM_QUERY_LIMIT = 150
+		const val ITEM_QUERY_LIMIT = 500
 	}
 
 	override fun getItemsToPlay(
@@ -112,14 +112,16 @@ class SdkPlaybackHelper(
 				response.items
 			}
 
-			BaseItemKind.FOLDER -> {
+			// Music videos fork: a library plays like a folder, and both include music videos
+			BaseItemKind.FOLDER, BaseItemKind.COLLECTION_FOLDER -> {
 				val response by api.itemsApi.getItems(
 					parentId = mainItem.id,
 					isMissing = false,
 					includeItemTypes = listOf(
 						BaseItemKind.EPISODE,
 						BaseItemKind.MOVIE,
-						BaseItemKind.VIDEO
+						BaseItemKind.VIDEO,
+						BaseItemKind.MUSIC_VIDEO
 					),
 					sortBy = if (shuffle) listOf(ItemSortBy.RANDOM) else listOf(ItemSortBy.SORT_NAME),
 					recursive = true,
